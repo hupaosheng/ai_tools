@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>阅读助手</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div id="toolbar">
+        <input type="file" id="pdf-file" accept=".pdf">
+        <button id="upload-btn">打开PDF</button>
+
+        <span class="sep">历史：</span>
+        <select id="history-select">
+            <option value="">— 选择已处理文件 —</option>
+        </select>
+        <button id="open-history-btn">打开</button>
+        <button id="delete-history-btn" class="danger">删除</button>
+
+        <span id="status"></span>
+    </div>
+
+    <div id="main-container" style="display:none;">
+        <!-- 上栏：左右同步滚动 -->
+        <div id="scroll-container"></div>
+
+        <!-- 下栏：当前页点评（可上下滚动） -->
+        <div id="comment-area">
+            <div id="comment-header">
+                <h3>当前页点评</h3>
+                <span id="comment-page-label">第 1 页</span>
+            </div>
+            <div id="comment-content">加载中...</div>
+        </div>
+
+        <!-- 拖动条：按住上下拖动可调整点评区高度 -->
+        <div id="comment-resizer" title="拖动调整点评区高度"></div>
+
+        <!-- 底部提问栏 -->
+        <div id="question-area">
+            <input type="text" id="question-input" placeholder="输入问题，按回车提问">
+            <button id="ask-btn">提问</button>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
